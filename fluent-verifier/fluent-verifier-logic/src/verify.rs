@@ -46,7 +46,7 @@ pub async fn verify_contract(
         ))
     })?;
     let deployed_hash = calculate_hash(&rwasm.hint_section);
-    debug!("Deployed bytecode WASM section hash: {:?}", &deployed_hash);
+    debug!("Deployed bytecode WASM section hash: {:?}", deployed_hash);
 
     // Clone repository
     let temp_dir = tempfile::tempdir()?;
