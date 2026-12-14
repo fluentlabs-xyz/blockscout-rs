@@ -53,6 +53,8 @@ jobs:
       - name: Install Protoc
         if: steps.check-directory.outputs.exists == 'true'
         uses: arduino/setup-protoc@v3
+        with:
+          repo-token: ${{ github.token }}
 
       - name: Install dependencies
         if: steps.check-directory.outputs.exists == 'true'
