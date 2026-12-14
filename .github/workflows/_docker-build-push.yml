@@ -33,9 +33,9 @@ on:
         default: 'proto=proto'
     secrets:
       ARM_RUNNER_HOSTNAME:
-        required: true
+        required: false
       ARM_RUNNER_KEY:
-        required: true
+        required: false
     outputs:
       tag-value:
         description: 'A semver compatible version retrieved from the tag'
@@ -93,7 +93,7 @@ jobs:
           docker-image: ${{ env.IMAGE_NAME }}
           docker-username: ${{ github.actor }}
           docker-password: ${{ secrets.GITHUB_TOKEN }}
-          docker-remote-multi-platform: true
+          docker-remote-multi-platform: false
           docker-arm-host: ${{ secrets.ARM_RUNNER_HOSTNAME }}
           docker-arm-host-key: ${{ secrets.ARM_RUNNER_KEY }}
 
@@ -105,9 +105,7 @@ jobs:
           build-contexts: ${{ inputs.build-contexts }}
           push: ${{ steps.tags_extractor.outputs.tags != '' }}
           tags: ${{ steps.tags_extractor.outputs.tags }}
-          platforms: |
-            linux/amd64
-            linux/arm64/v8
+          platforms: linux/amd64
           labels: ${{ steps.setup.outputs.docker-labels }}
           cache-from: type=registry,ref=${{ env.IMAGE_NAME }}:build-cache
           cache-to: ${{ github.ref == 'refs/heads/main' && format('type=registry,ref={0}:build-cache,mode=max', env.IMAGE_NAME) || '' }}

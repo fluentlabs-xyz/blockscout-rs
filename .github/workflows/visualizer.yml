@@ -35,9 +35,9 @@ jobs:
         with:
           working-directory: visualizer
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: '22.x'
+          node-version: '24.22.1'
 
       # Pinned exactly: the test suite compares rendered SVGs byte for byte,
       # so any sol2uml change has to come with regenerated samples.

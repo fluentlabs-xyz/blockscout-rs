@@ -46,9 +46,9 @@ jobs:
 
       - name: Setup Node.js
         if: steps.check-directory.outputs.exists == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: '20.x'
+          node-version: '24.22.1'
 
       - name: Install Protoc
         if: steps.check-directory.outputs.exists == 'true'
